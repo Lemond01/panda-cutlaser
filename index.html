@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Panda Cut Laser · Corte y grabado láser en San Luis Potosí</title>
-  <meta name="description" content="Estamos construyendo nuestro sitio. Corte y grabado láser en Pedro Moreno 375-B, Centro, San Luis Potosí. Lunes a viernes de 10:00 a 18:00 y sábados de 10:00 a 15:00.">
+  <meta name="description" content="Estamos construyendo nuestro sitio. Corte y grabado láser en Pedro Moreno 375-B, Barrio de Santiago, San Luis Potosí. Lunes a viernes de 10:00 a 18:00 y sábados de 10:00 a 15:00.">
   <!-- Versión de muestra en GitHub Pages: no queremos que Google la indexe.
        Quita esta línea cuando la página esté en el dominio de Panda Cut Laser. -->
   <meta name="robots" content="noindex">
@@ -158,6 +158,9 @@
     .datos li { display: flex; gap: 0.7em; align-items: flex-start; }
 
     .datos svg { width: 1.18em; height: 1.18em; flex: none; margin-top: 0.06em; stroke: var(--marino); }
+
+    /* Horario: cada parte se mantiene entera; si no cabe en una línea, baja completa */
+    .horario > span:not(.sep) { white-space: nowrap; }
 
     /* Panda sobre el disco, con la línea de corte y el punto láser */
     .arte { display: flex; justify-content: center; }
@@ -376,6 +379,9 @@
       .pie nav { gap: 8px 24px; }
       .pie-divisor { margin: 24px 0 20px; }
       .pie-legal { gap: 6px; font-size: 13px; }
+      /* En celular cada parte del horario va en su propia línea, sin los puntos */
+      .horario > span:not(.sep) { display: block; }
+      .horario .sep { display: none; }
     }
 
     /* Sin movimiento: línea completa y el punto quieto a las 10 */
@@ -414,11 +420,11 @@
         <ul class="datos">
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>Pedro Moreno 375B, Barrio de Santiago, 78049 San Luis Potosí, S.L.P.</span>
+            <span>Pedro Moreno 375-B, Barrio de Santiago, San Luis Potosí</span>
           </li>
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <span>Lunes a viernes 10:00 a 18:00 · Sábados 10:00 a 15:00</span>
+            <span class="horario"><span>Lunes a viernes 10:00 a 18:00</span><span class="sep"> · </span><span>Sábados 10:00 a 15:00</span><span class="sep"> · </span><span>Domingos cerrado</span></span>
           </li>
         </ul>
       </div>
@@ -467,7 +473,7 @@
     <hr class="pie-divisor">
     <div class="pie-fila pie-legal">
       <span>© 2026 Panda Cut Laser</span>
-      <span>Pedro Moreno 375B, Barrio de Santiago, 78049 San Luis Potosí, S.L.P.</span>
+      <span>Pedro Moreno 375-B, Barrio de Santiago, C.P. 78049, San Luis Potosí, S.L.P.</span>
     </div>
   </footer>
 
