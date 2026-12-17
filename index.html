@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panda Cut Laser · Corte y grabado láser en San Luis Potosí</title>
+  <meta name="description" content="Estamos construyendo nuestro sitio. Corte y grabado láser en Pedro Moreno 375-B, Centro, San Luis Potosí. Lunes a viernes de 10:00 a 18:00 y sábados de 10:00 a 15:00.">
+  <!-- Versión de muestra en GitHub Pages: no queremos que Google la indexe.
+       Quita esta línea cuando la página esté en el dominio de Panda Cut Laser. -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F4F3EF">
+  <meta property="og:title" content="Panda Cut Laser · Muy pronto en línea">
+  <meta property="og:description" content="Corte y grabado láser en San Luis Potosí. Mientras terminamos el sitio, te atendemos por WhatsApp y en el taller.">
+  <meta property="og:image" content="assets/panda.webp">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Rethink+Sans:wght@800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --hueso: #F4F3EF;
+      --disco: #FBFAF7;
+      --tinta: #0F1A2B;
+      --marino: #12305A;
+      --dorado: #F2B33D;
+      --dorado-oscuro: #A8700F;
+      --gris: #5B5446;
+      --linea: #D9D4C8;
+      --whatsapp: #25D366;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body { margin: 0; overflow-x: clip; }
+
+    body {
+      background: var(--hueso);
+      color: var(--tinta);
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Grano de papel: el mismo del diseño, solo en el fondo */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.33 0 0 0 0 0.27 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .pagina {
+      position: relative;
+      max-width: 1440px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 40px 80px 0;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .logo img { display: block; height: 47px; width: auto; }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 620px) minmax(0, 1fr);
+      align-items: center;
+      gap: 48px;
+      padding: 32px 0 48px;
+    }
+
+    h1 {
+      font-family: "Rethink Sans", system-ui, sans-serif;
+      font-weight: 800;
+      /* 72px en escritorio; baja entre 900 y 1240 px para que "CONSTRUYENDO" quepa en su columna */
+      font-size: clamp(46px, 5.8vw, 72px);
+      line-height: 1;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      margin: 0 0 28px;
+    }
+
+    .texto {
+      font-size: 20px;
+      line-height: 1.5;
+      max-width: 520px;
+      margin: 0 0 36px;
+    }
+
+    .acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    /* Los enlaces externos son <button> para que el navegador no muestre la dirección abajo a la izquierda */
+    .boton,
+    .red {
+      -webkit-appearance: none;
+      appearance: none;
+      margin: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+    .boton {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 52px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font: 600 17px/1 "Bricolage Grotesque", system-ui, sans-serif;
+      color: var(--tinta);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease;
+    }
+
+    .boton:active { transform: scale(0.97); }
+
+    .boton svg { width: 22px; height: 22px; flex: none; }
+
+    .boton-whatsapp { background: var(--whatsapp); }
+    .boton-whatsapp:hover { background: #1EBE5A; }
+
+    .boton-contorno { border: 1.5px solid var(--tinta); }
+    .boton-contorno:hover { background: var(--tinta); color: var(--hueso); }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--marino);
+      outline-offset: 3px;
+    }
+
+    .datos {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+      font-size: 17px;
+      line-height: 1.4;
+    }
+
+    .datos li { display: flex; gap: 12px; align-items: flex-start; }
+
+    .datos svg { width: 20px; height: 20px; flex: none; margin-top: 1px; stroke: var(--marino); }
+
+    /* Panda sobre el disco, con la línea de corte y el punto láser */
+    .arte { display: flex; justify-content: center; }
+
+    .disco {
+      position: relative;
+      width: min(560px, 100%);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--disco);
+    }
+
+    .disco img {
+      position: absolute;
+      inset: 2%;
+      width: 96%;
+      height: 96%;
+      object-fit: contain;
+    }
+
+    /* La línea y el punto viven en el mismo SVG: el círculo empieza a las 3 y,
+       con el giro de -150° del grupo interno, el corte arranca y termina a las 10 del reloj. */
+    .corte {
+      position: absolute;
+      inset: -20px;
+      width: calc(100% + 40px);
+      height: calc(100% + 40px);
+      overflow: visible;
+      pointer-events: none;
+      /* El SVG se escala con el disco; esto mantiene el punto de unos 18 px en pantalla */
+      --escala-punto: 1;
+    }
+
+    .corte .trazo {
+      fill: none;
+      stroke: var(--dorado-oscuro);
+      stroke-width: 1.5;
+      stroke-dasharray: 8 6;
+      animation: desvanecer 9s linear 0.3s infinite both;
+    }
+
+    .corte .revelado {
+      fill: none;
+      stroke: #fff;
+      stroke-width: 24;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: cortar 9s linear 0.3s infinite both;
+    }
+
+    /* Gira alrededor del centro del círculo (300, 300): recorre la misma circunferencia que la línea */
+    .corte .laser {
+      transform-box: view-box;
+      transform-origin: 300px 300px;
+      animation: girar 9s linear 0.3s infinite both;
+    }
+
+    .corte .punto {
+      transform-box: view-box;
+      transform-origin: 594px 300px;
+      transform: scale(var(--escala-punto));
+    }
+
+    .corte .halo { fill: var(--dorado); fill-opacity: 0.28; }
+
+    .corte .nucleo {
+      fill: #FFF8E7;
+      stroke: var(--dorado);
+      stroke-width: 1;
+    }
+
+    /* Ciclo de 9 s: corta en 2.4 s (26.667 %), queda quieto 6 s y la línea se desvanece en 0.6 s antes de volver a cortar.
+       Para cambiar la velocidad, ajusta la duración (9s) y los porcentajes de los tres @keyframes.
+       El corte y el giro usan la misma curva y el mismo tramo, así el punto va justo en la punta del corte. */
+    @keyframes cortar {
+      0% { stroke-dashoffset: 100; animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+      26.667%, 100% { stroke-dashoffset: 0; }
+    }
+    @keyframes girar {
+      0% { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+      26.667%, 100% { transform: rotate(360deg); }
+    }
+    @keyframes desvanecer {
+      0%, 93.333% { opacity: 1; animation-timing-function: ease-in; }
+      100% { opacity: 0; }
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border-top: 1px solid var(--linea);
+      padding: 20px 0 28px;
+      font-size: 15px;
+      color: var(--gris);
+    }
+
+    footer nav { display: flex; gap: 24px; }
+
+    .red {
+      padding: 0;
+      font: inherit;
+      font-weight: 500;
+      color: var(--tinta);
+      text-decoration: none;
+      transition: transform 160ms var(--ease-out);
+    }
+    .red:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .red:active { transform: scale(0.97); }
+
+    /* Escritorio angosto (laptops chicas y tablet horizontal): dos columnas más equilibradas */
+    @media (min-width: 901px) and (max-width: 1199px) {
+      .pagina { padding: 40px 48px 0; }
+      main {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: 40px;
+      }
+      .corte { --escala-punto: 1.2; }
+    }
+
+    @media (min-width: 1200px) and (max-width: 1399px) {
+      .corte { --escala-punto: 1.15; }
+    }
+
+    /* Celular y tablet */
+    @media (max-width: 900px) {
+      .pagina { padding: 24px 20px 0; }
+      .logo img { height: 40px; }
+      main {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+        padding: 28px 0 40px;
+      }
+      .arte { order: -1; }
+      .disco { width: min(300px, 78vw); }
+      .corte { inset: -12px; width: calc(100% + 24px); height: calc(100% + 24px); --escala-punto: 1.8; }
+      /* 40px como antes; en pantallas de 320 a 380 px baja para que "CONSTRUYENDO" no se salga */
+      h1 { font-size: clamp(28px, 12.4vw - 6px, 40px); margin-bottom: 16px; }
+      .texto { font-size: 17px; margin-bottom: 24px; }
+      .acciones { flex-direction: column; margin-bottom: 28px; }
+      .boton { width: 100%; }
+      .datos { font-size: 15px; gap: 10px; }
+      footer { font-size: 14px; flex-wrap: wrap; row-gap: 8px; }
+      footer nav { gap: 16px; }
+    }
+
+    /* Tablet vertical: una sola columna como en celular, con el disco más grande */
+    @media (min-width: 600px) and (max-width: 900px) {
+      .pagina { padding: 32px 40px 0; }
+      main { gap: 48px; padding: 32px 0 48px; }
+      .disco { width: min(420px, 58vw); }
+      .corte { --escala-punto: 1.35; }
+      h1 { font-size: clamp(40px, 7vw, 56px); margin-bottom: 20px; }
+      .acciones { flex-direction: row; }
+      .boton { width: auto; }
+    }
+
+    /* Celular horizontal: texto y panda lado a lado, sin forzar la altura de la pantalla */
+    @media (max-width: 900px) and (orientation: landscape) and (max-height: 520px) {
+      .pagina { min-height: 0; padding: 16px 32px 0; }
+      .logo img { height: 36px; }
+      main {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 40px;
+        padding: 16px 0 28px;
+      }
+      .arte { order: 0; padding: 12px; }
+      .disco { width: min(240px, 56vh); }
+      .corte { --escala-punto: 2.2; }
+      h1 { font-size: 36px; margin-bottom: 14px; }
+      .texto { font-size: 16px; margin-bottom: 20px; }
+      .acciones { flex-direction: row; margin-bottom: 20px; }
+      .boton { width: auto; height: 48px; padding: 0 20px; }
+    }
+
+    /* Sin movimiento: línea completa y el punto quieto a las 10 */
+    @media (prefers-reduced-motion: reduce) {
+      .corte .revelado,
+      .corte .trazo,
+      .corte .laser { animation: none; }
+      .corte .revelado { stroke-dashoffset: 0; }
+      .boton,
+      .red { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="pagina">
+    <header>
+      <a class="logo" href="./" aria-label="Panda Cut Laser, inicio">
+        <img src="assets/logo.png" alt="Panda Cut Laser" width="154" height="47">
+      </a>
+    </header>
+
+    <main>
+      <div class="contenido">
+        <h1>Estamos<br>construyendo<br>nuestro sitio</h1>
+        <p class="texto">Estamos armando la nueva página de Panda Cut Laser, con catálogo, cotizaciones en línea y Graba en vivo. Mientras la terminamos, te atendemos por WhatsApp y en el taller.</p>
+
+        <div class="acciones">
+          <button type="button" class="boton boton-whatsapp" data-url="https://wa.me/524447060575?text=Hola%20Panda%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20cotizar">
+            <!-- Logo de WhatsApp de Simple Icons (CC0) -->
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            Escríbenos por WhatsApp
+          </button>
+          <button type="button" class="boton boton-contorno" data-url="https://maps.app.goo.gl/yHyMFMP6cP92fS4m6">Cómo llegar</button>
+        </div>
+
+        <ul class="datos">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Pedro Moreno 375-B, Centro, San Luis Potosí</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Lunes a viernes 10:00 a 18:00 · Sábados 10:00 a 15:00</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="arte" aria-hidden="true">
+        <div class="disco">
+          <!-- El SVG va antes de la imagen: así el panda queda por encima de la línea y del punto -->
+          <svg class="corte" viewBox="0 0 600 600">
+            <defs>
+              <mask id="mascara-corte">
+                <circle class="revelado" cx="300" cy="300" r="294" pathLength="100"/>
+              </mask>
+              <filter id="brillo-laser" x="-150%" y="-150%" width="400%" height="400%">
+                <feDropShadow dx="0" dy="0" stdDeviation="3.5" flood-color="#F2B33D" flood-opacity="0.9"/>
+              </filter>
+            </defs>
+            <!-- El giro va dentro del SVG (y no en su CSS) para que la caja no se salga de la pantalla en las esquinas -->
+            <g transform="rotate(-150 300 300)">
+              <circle class="trazo" cx="300" cy="300" r="294" mask="url(#mascara-corte)"/>
+              <!-- Punto láser: está sobre la línea (x = 300 + 294) y gira con ella alrededor del centro -->
+              <g class="laser">
+                <g class="punto">
+                  <circle class="halo" cx="594" cy="300" r="9"/>
+                  <circle class="nucleo" cx="594" cy="300" r="3" filter="url(#brillo-laser)"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+          <img src="assets/panda.webp" alt="" width="864" height="864">
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <span>© 2026 Panda Cut Laser</span>
+      <nav aria-label="Redes sociales">
+        <button type="button" class="red" data-url="https://www.facebook.com/p/Panda-Cut-Laser-61586523735467/">Facebook</button>
+        <!-- TODO: pon en data-url la dirección real de Instagram de Panda Cut Laser. Mientras esté vacío, el botón no hace nada. -->
+        <button type="button" class="red" data-url="">Instagram</button>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    // Un solo listener para todos los botones con data-url (WhatsApp, Cómo llegar, Facebook, Instagram).
+    // Son <button> y no <a href> para que el navegador no muestre la dirección abajo a la izquierda.
+    // Enter y Espacio funcionan solos: en un <button> el teclado también dispara "click".
+    document.addEventListener('click', function (evento) {
+      var boton = evento.target.closest('button[data-url]');
+      if (!boton) return;
+      var url = boton.getAttribute('data-url').trim();
+      if (!url) return; // Sin dirección todavía: no hace nada
+      window.open(url, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
